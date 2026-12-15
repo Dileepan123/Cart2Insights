@@ -47,6 +47,17 @@ top_n = st.sidebar.slider("Top N", 5, 20, 10)
 
 st.header(section)
 
+# main finding for each section (based on all years, so filters do not change it)
+insights = {
+    "Business Overview": "About 3% of customers ordered more than once, so keeping customers is a key opportunity.",
+    "Sales Analysis": "Revenue grew strongly from 2017 to 2018 but stayed flat during 2018. Plan ahead for November peaks.",
+    "Customer Analysis": "Only 2,888 of 94,990 customers are repeat buyers. Follow-up offers could be tested on first-time buyers.",
+    "Seller and Product Analysis": "Health and beauty, watches and gifts, and bed, bath and table lead revenue. Keep stock and seller quality high.",
+    "Delivery Analysis": "6.77% of delivered orders were late. Delayed routes and sellers should be reviewed.",
+    "Customer Experience": "On-time orders average 4.29 stars and delayed orders 2.27. Reducing delays is a priority."
+}
+st.info("Key insight (all years): " + insights[section])
+
 if section == "Business Overview":
     totals = run_query(f"""
         SELECT SUM(f.order_value) AS revenue, COUNT(*) AS orders,
